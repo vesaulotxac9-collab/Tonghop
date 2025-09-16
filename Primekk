@@ -1,0 +1,83 @@
+--== PrimeVip Hub ==--
+
+-- Services
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+-- Gui
+local ScreenGui = Instance.new("ScreenGui")
+local ToggleBtn = Instance.new("TextButton")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local FarmBtn = Instance.new("TextButton")
+local PvPBtn = Instance.new("TextButton")
+
+-- Parent GUI
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+-- Toggle Button (Prime)
+ToggleBtn.Parent = ScreenGui
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+ToggleBtn.Position = UDim2.new(0, 20, 0.5, 0)
+ToggleBtn.Size = UDim2.new(0, 80, 0, 40)
+ToggleBtn.Text = "Prime"
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleBtn.TextScaled = true
+ToggleBtn.Font = Enum.Font.SourceSansBold
+
+-- Main Frame
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -100)
+MainFrame.Size = UDim2.new(0, 300, 0, 200)
+MainFrame.Visible = false
+
+-- Title
+Title.Parent = MainFrame
+Title.BackgroundTransparency = 1
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Text = "PrimeVip"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextScaled = true
+Title.Font = Enum.Font.SourceSansBold
+
+-- Farm Button
+FarmBtn.Parent = MainFrame
+FarmBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+FarmBtn.Position = UDim2.new(0.1, 0, 0.3, 0)
+FarmBtn.Size = UDim2.new(0.8, 0, 0.2, 0)
+FarmBtn.Text = "Farm Boss"
+FarmBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+FarmBtn.TextScaled = true
+
+-- PvP Button
+PvPBtn.Parent = MainFrame
+PvPBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+PvPBtn.Position = UDim2.new(0.1, 0, 0.6, 0)
+PvPBtn.Size = UDim2.new(0.8, 0, 0.2, 0)
+PvPBtn.Text = "PvP"
+PvPBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+PvPBtn.TextScaled = true
+
+-- Toggle Function
+ToggleBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = not MainFrame.Visible
+end)
+
+-- Button Functions
+FarmBtn.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/vesaulotxac9-collab/Vcl/refs/heads/main/Primevv"))()
+end)
+
+PvPBtn.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/vesaulotxac9-collab/Okngon/refs/heads/main/Primeno"))()
+end)
+
+-- Make MainFrame Draggable
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+-- Make ToggleBtn Draggable
+ToggleBtn.Active = true
+ToggleBtn.Draggable = true
